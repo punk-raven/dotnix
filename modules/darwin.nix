@@ -58,6 +58,7 @@
       # `user/repo/formula` names; a bare name is refused as coming from the
       # untrusted mongodb/brew tap and aborts activation.
       "mongodb/brew/mongodb-database-tools"
+      "oci-cli"
       "opentofu"
       "pinentry-mac"
       "pyenv"

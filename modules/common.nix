@@ -136,6 +136,51 @@ let
       };
     };
   });
+
+  # Pinned nixpkgs ships uv 0.11.21 and builds it from source; pin 0.13.13 from
+  # Astral's prebuilt release tarballs to match the self-managed ~/.local/bin/uv
+  # that wins on PATH. Linux takes the static musl build so no glibc patching is
+  # needed. Completions are generated as in the nixpkgs recipe. Keep all four
+  # hashes in sync when bumping:
+  #   nix store prefetch-file https://github.com/astral-sh/uv/releases/download/<VER>/uv-<target>.tar.gz
+  uv = pkgs.stdenvNoCC.mkDerivation (finalAttrs: {
+    pname = "uv";
+    version = "0.13.13";
+    src = let
+      release = {
+        aarch64-darwin = { target = "aarch64-apple-darwin";       hash = "sha256-noWatiqa2aN62PM7tpgv0VKfHWzRZjVbd+sw/scDpeU="; };
+        x86_64-darwin  = { target = "x86_64-apple-darwin";        hash = "sha256-PQOtvdn5QxkKbMIQQjltCE9TiaLy/e6pR2Fu2POdkPU="; };
+        aarch64-linux  = { target = "aarch64-unknown-linux-musl"; hash = "sha256-9uqwZJo1ROaH717KysJxMAVPu7UyUfm8lzAr0QzZX74="; };
+        x86_64-linux   = { target = "x86_64-unknown-linux-musl";  hash = "sha256-km0RItQDP8f/DXENZUMNmP2y+tH9Un7n+3itJEkQonE="; };
+      }.${pkgs.stdenv.hostPlatform.system};
+    in pkgs.fetchurl {
+      url = "https://github.com/astral-sh/uv/releases/download/${finalAttrs.version}/uv-${release.target}.tar.gz";
+      inherit (release) hash;
+    };
+    nativeBuildInputs = [ pkgs.installShellFiles ];
+    dontConfigure = true;
+    dontBuild = true;
+    # The release binaries are signed; stripping them on Darwin invalidates the
+    # signature and the binary refuses to launch.
+    dontFixup = true;
+    installPhase = ''
+      runHook preInstall
+      install -Dm755 uv uvx -t "$out/bin"
+      runHook postInstall
+    '';
+    postInstall = ''
+      installShellCompletion --cmd uv \
+        --bash <($out/bin/uv generate-shell-completion bash) \
+        --fish <($out/bin/uv generate-shell-completion fish) \
+        --zsh <($out/bin/uv generate-shell-completion zsh)
+    '';
+    meta = {
+      description = "Extremely fast Python package installer and resolver, written in Rust";
+      homepage = "https://github.com/astral-sh/uv";
+      mainProgram = "uv";
+      platforms = [ "aarch64-darwin" "x86_64-darwin" "aarch64-linux" "x86_64-linux" ];
+    };
+  });
 in
 {
   imports = [

@@ -19,3 +19,6 @@ result-*
 # Machine-local, never committed.
 .envrc
 .direnv/
+
+# Local task backlog - machine-local, never committed.
+backlog.md

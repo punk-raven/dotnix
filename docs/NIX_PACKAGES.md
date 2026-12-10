@@ -54,6 +54,7 @@ default you set yourself is never overwritten.
 |--------|---------|
 | `axi.nix` | `gh-axi`, `chrome-devtools-axi`, `lavish-axi`, `tasks-axi` (+ pinned `chrome-devtools-mcp` engine as dep) |
 | `ccusage.nix` | `ccusage` |
+| `chatwoot.nix` | `chatwoot` |
 | `codegraph.nix` | `codegraph` |
 | `railway.nix` | `railway` (+ pinned `use-railway` skill, `railway` MCP for Claude Code and Codex) |
 

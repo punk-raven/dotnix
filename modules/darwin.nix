@@ -46,6 +46,7 @@
       "awscli"
       "bear"
       "cf-terraforming"
+      "cliclick"
       "cocoapods"
       "direnv"
       "ffmpeg"

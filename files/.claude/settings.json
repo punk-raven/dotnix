@@ -92,6 +92,12 @@
         "source": "github",
         "repo": "langchain-ai/langsmith-claude-code-plugins"
       }
+    },
+    "openrouter": {
+      "source": {
+        "source": "github",
+        "repo": "OpenRouterTeam/skills"
+      }
     }
   },
   "modelSettings": {

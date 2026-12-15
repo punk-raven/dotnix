@@ -403,6 +403,7 @@ in
       ".." = "cd ..";
       cc = "claude --dangerously-skip-permissions";
       co = "codex --full-auto";
+      code = "zed";
       m = "git switch main";
       mst = "git switch master";
       pull = "git pull";

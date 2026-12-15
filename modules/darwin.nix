@@ -76,6 +76,7 @@
       # than in the shared package set. Fully qualified because the cask name
       # alone would resolve against homebrew/cask first.
       "chattymin/tap/poke-token-bar"
+      "zed"
       "zulu@17"
     ];
   };

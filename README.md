@@ -490,7 +490,7 @@ Read it as three rules:
   `~/.cargo/bin`, `~/.bun/bin` and `~/.maestro/bin` stay above the Nix profile,
   exactly as home-manager orders them. `~/.local/bin` holds self-updating agent
   runtimes that are *not* Nix-declared and must win (`claude`, `codex`,
-  `cursor-agent`, `no-mistakes`, `treehouse`) - demoting it would let a stale or
+  `no-mistakes`, `treehouse`) - demoting it would let a stale or
   missing Nix entry shadow the live runtime, which is worse than the latent
   shadowing it would prevent. `~/.cargo/bin` and `~/.bun/bin` keep rustup and
   bun managing their own toolchains, and since `rustup` and `bun` *are* declared

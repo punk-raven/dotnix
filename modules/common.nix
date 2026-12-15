@@ -520,8 +520,8 @@ in
       # profile, exactly as home-manager orders them, and each is a deliberate
       # exception to "Nix-declared wins":
       #   - `~/.local/bin` holds self-updating agent runtimes that are NOT
-      #     Nix-declared and must win (claude, codex, cursor-agent,
-      #     no-mistakes, treehouse). Demoting it would invert the risk - a
+      #     Nix-declared and must win (claude, codex, no-mistakes,
+      #     treehouse). Demoting it would invert the risk - a
       #     stale or absent Nix entry could shadow the live runtime, which is
       #     worse than the latent shadowing demotion would prevent.
       #   - `~/.cargo/bin` and `~/.bun/bin`: rustup and bun manage their own

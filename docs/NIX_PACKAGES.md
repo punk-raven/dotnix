@@ -71,7 +71,7 @@ own binaries from the same pinned versions.
 `mongodb-database-tools`, `opentofu`, `pinentry-mac`, `pyenv`, `watchman`
 
 **Casks:**
-`wezterm`, `amethyst`, `docker-desktop`, `opensuperwhisper`,
+`wezterm`, `docker-desktop`, `opensuperwhisper`,
 `chattymin/tap/poke-token-bar`, `zulu@17`
 
 ## Linux / WSL equivalents (`modules/linux.nix`)

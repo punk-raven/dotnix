@@ -34,7 +34,7 @@
     ];
     # With cleanup = "zap", every Homebrew package must be declared here or it
     # gets uninstalled on the next switch. macOS-only tools (cocoapods,
-    # pinentry-mac) and GUI casks (amethyst, opensuperwhisper) that have no
+    # pinentry-mac) and GUI casks (opensuperwhisper) that have no
     # Linux equivalent stay here rather than in the shared set.
     brews = [
       "autoconf"
@@ -67,7 +67,6 @@
     ];
     casks = [
       "wezterm"
-      "amethyst"
       # OrbStack (Docker/Linux VM runtime) is in modules/orbstack.nix, not
       # here: the upstream cask is broken on Homebrew 6.
       "opensuperwhisper"

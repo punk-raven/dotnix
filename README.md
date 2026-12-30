@@ -188,7 +188,7 @@ outside Nix. Two options:
 > declaratively in [`modules/darwin.nix`](modules/darwin.nix), so they are **not**
 > manual on macOS. Their portable equivalents come from
 > [`modules/linux.nix`](modules/linux.nix) on Linux; the remaining macOS-only apps
-> (`amethyst`, `opensuperwhisper`, `cocoapods`) have no Linux counterpart.
+> (`opensuperwhisper`, `cocoapods`) have no Linux counterpart.
 >
 > **herdr** is managed declaratively on every platform - Homebrew on macOS
 > ([`modules/darwin.nix`](modules/darwin.nix)), and its own Nix flake on
